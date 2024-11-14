@@ -1,11 +1,11 @@
 export const baseTower = {
     size: 100,
     weapon: 'arrow',
-    colour: 'rgba(0, 0, 255, 0.3)',
+    colour: 'blue',
     range: 150,
     damage: 25,
     fireRate: 65,
-    fireTimer: 0
+    fireTimer: 0,
 };
 
 export const lightningTower = {

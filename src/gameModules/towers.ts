@@ -1,5 +1,3 @@
-// tower.ts
-
 import Projectile from './projectiles';
 import { BasicEnemy } from './enemies';
 import { baseTower } from './towerConfig';
@@ -14,7 +12,8 @@ export default class Tower {
     enemies: BasicEnemy[];
     damage: number;
     size: number;
-    colour: string
+    colour: string;
+    currentTarget: BasicEnemy | null = null;
 
     constructor(
         x: number,
@@ -28,11 +27,10 @@ export default class Tower {
         this.damage = baseTower.damage;
         this.fireRate = baseTower.fireRate;
         this.fireTimer = 0;
-        this.size = baseTower.size
-        this.colour = baseTower.colour
+        this.size = baseTower.size;
+        this.colour = baseTower.colour;
         this.context = context;
         this.enemies = enemies;
-
     }
 
     update(projectiles: Projectile[]): void {
@@ -56,7 +54,7 @@ export default class Tower {
     }
 
     render(): void {
-        this.context.fillStyle = 'blue';
+        this.context.fillStyle = this.colour;
         this.context.fillRect(
             this.x - this.size / 2,
             this.y - this.size / 2,
@@ -120,20 +118,35 @@ export default class Tower {
     }
 
     getEnemyClosestToExit(): BasicEnemy | null {
-        let target: BasicEnemy | null = null;
-        let maxProgress = -Infinity;
+        // Check if the current target is still valid (in range and alive)
+        if (this.currentTarget) {
+            const dx = this.currentTarget.position.x - this.x;
+            const dy = this.currentTarget.position.y - this.y;
+            const distance = Math.hypot(dx, dy);
+
+            if (distance <= this.range && !this.currentTarget.isDefeated) {
+                return this.currentTarget; // Keep the current target
+            } else {
+                this.currentTarget = null; // Reset target if out of range or dead
+            }
+        }
+
+        // Find the closest new target if no valid current target
+        let closestEnemy: BasicEnemy | null = null;
+        let closestDistance = Infinity;
 
         for (let enemy of this.enemies) {
             const dx = enemy.position.x - this.x;
             const dy = enemy.position.y - this.y;
             const distance = Math.hypot(dx, dy);
 
-            if (distance <= this.range && enemy.waypointIndex > maxProgress) {
-                maxProgress = enemy.waypointIndex;
-                target = enemy;
+            if (distance <= this.range && distance < closestDistance && !enemy.isDefeated) {
+                closestDistance = distance;
+                closestEnemy = enemy;
             }
         }
 
-        return target;
+        this.currentTarget = closestEnemy; // Update target to the closest in range
+        return this.currentTarget;
     }
 }
