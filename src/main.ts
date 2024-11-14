@@ -9,7 +9,6 @@ import {
 import Tower from './gameModules/towers';
 import {
     PATH_WIDTH,
-    TOWER_SIZE,
     INITIAL_GOLD,
     INITIAL_LIVES,
     INITIAL_SCORE,
@@ -17,6 +16,8 @@ import {
 } from './gameModules/gameConfig';
 import { waves } from './gameModules/waves';
 import { initControls, getPreview } from './gameModules/controls';
+import { baseTower } from './gameModules/towerConfig';
+
 
 // ------------------- Canvas Setup -------------------
 
@@ -348,10 +349,10 @@ function render(): void {
     if (preview.visible) {
         context.fillStyle = preview.color;
         context.fillRect(
-            preview.x - TOWER_SIZE / 2,
-            preview.y - TOWER_SIZE / 2,
-            TOWER_SIZE,
-            TOWER_SIZE,
+            preview.x - baseTower.size / 2,
+            preview.y - baseTower.size / 2,
+            baseTower.size,
+            baseTower.size,
         );
     }
 }
@@ -472,7 +473,7 @@ requestAnimationFrame(gameLoop);
 
 function isOnPath(x: number, y: number): boolean {
     const halfPathWidth = PATH_WIDTH / 2;
-    const towerHalfSize = TOWER_SIZE / 2;
+    const towerHalfSize = baseTower.size / 2;
     for (let singlePath of MAPS) {
         const scaledPath = scalePath(singlePath);
         for (let i = 0; i < scaledPath.length - 1; i++) {
@@ -494,8 +495,8 @@ function isOnTower(x: number, y: number): boolean {
         const dx = x - tower.x;
         const dy = y - tower.y;
         const distance = Math.hypot(dx, dy);
-        if (distance < TOWER_SIZE) {
-            // Prevent overlapping by ensuring the distance between towers is at least TOWER_SIZE
+        if (distance < tower.size) {
+            // Prevent overlapping by ensuring the distance between towers is at least baseTower.size
             return true;
         }
     }

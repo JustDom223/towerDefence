@@ -4,7 +4,6 @@ export const INITIAL_GOLD = 32;
 export const INITIAL_SCORE = 0;
 
 //Tower Config
-export const TOWER_SIZE = 100;
 export const TARGETINGMODES = {
     MOST_HEALTH: 'most_health',
     CLOSEST_TO_EXIT: 'closest_to_exit',

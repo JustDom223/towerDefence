@@ -1,8 +1,8 @@
 // tower.ts
 
 import Projectile from './projectiles';
-import { TOWER_SIZE } from './gameConfig';
 import { BasicEnemy } from './enemies';
+import { baseTower } from './towerConfig';
 
 export default class Tower {
     x: number;
@@ -13,6 +13,8 @@ export default class Tower {
     context: CanvasRenderingContext2D;
     enemies: BasicEnemy[];
     damage: number;
+    size: number;
+    colour: string
 
     constructor(
         x: number,
@@ -22,12 +24,14 @@ export default class Tower {
     ) {
         this.x = x;
         this.y = y;
-        this.range = 150;
-        this.fireRate = 65;
+        this.range = baseTower.range;
+        this.damage = baseTower.damage;
+        this.fireRate = baseTower.fireRate;
         this.fireTimer = 0;
+        this.size = baseTower.size
+        this.colour = baseTower.colour
         this.context = context;
         this.enemies = enemies;
-        this.damage = 25;
 
     }
 
@@ -54,10 +58,10 @@ export default class Tower {
     render(): void {
         this.context.fillStyle = 'blue';
         this.context.fillRect(
-            this.x - TOWER_SIZE / 2,
-            this.y - TOWER_SIZE / 2,
-            TOWER_SIZE,
-            TOWER_SIZE
+            this.x - this.size / 2,
+            this.y - this.size / 2,
+            this.size,
+            this.size
         );
     }
 

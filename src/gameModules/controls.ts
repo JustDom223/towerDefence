@@ -3,6 +3,7 @@ interface Preview {
     y: number;
     visible: boolean;
     color: string;
+    size: number;
 }
 
 interface Dependencies {
@@ -14,12 +15,12 @@ interface Dependencies {
     isGameActive: () => boolean;
 }
 
-// Initialize the preview state
 let preview: Preview = {
     x: 0,
     y: 0,
     visible: false,
     color: 'rgba(0, 0, 255, 0.3)', // Default to blue for valid placement
+    size: 0, // Initialize with a default size
 };
 
 export function initControls(
